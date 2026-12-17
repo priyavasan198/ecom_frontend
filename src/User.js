@@ -111,47 +111,84 @@ const User = () => {
   const currentStep = trackData ? steps.indexOf(trackData.status) : -1;
 
   return (
-    <>
-      <h3>Products</h3>
-      <label>Order ID</label>
-      <input value={orderId} onChange={(e) => setOrderId(e.target.value)} />
+    <div className="store-page">
+      <div className="store-banner">
+        <h2>Mini Shop</h2>
+        <p>Browse products and track your delivery live</p>
+      </div>
 
-      {products.map((item) => (
-        <div className="card" key={item.id}>
-          <p><b>{item.name}</b> - ₹{item.price}</p>
-          <p>{item.desc}</p>
-          <button onClick={() => orderNow(item)}>Order</button>
-        </div>
-      ))}
+      <div className="order-bar">
+        <label><b>Your Order ID:</b></label>
+        <input
+          type="number"
+          placeholder="Enter ID (e.g. 501) before ordering"
+          value={orderId}
+          onChange={(e) => setOrderId(e.target.value)}
+        />
+      </div>
 
-      <hr />
-
-      <h3>Track Order</h3>
-      <form onSubmit={trackOrder}>
-        <input value={trackId} onChange={(e) => setTrackId(e.target.value)} />
-        <button type="submit">Track</button>
-      </form>
-
-      {trackData && (
-        <div className="track-box">
-          <p><b>Order ID:</b> {trackData.orderId}</p>
-          <p><b>Product:</b> {trackData.productName} (₹{trackData.price})</p>
-
-          <div className="steps">
-            {steps.map((step, index) => (
-              <p key={step} className={index <= currentStep ? "step-done" : "step-pending"}>
-                {index <= currentStep ? "✔" : "○"} {step}
-              </p>
-            ))}
+      <h3 className="section-title">Featured Products</h3>
+      <div className="product-grid">
+        {products.map((item) => (
+          <div className="product-card" key={item.id}>
+            <div className="product-top">
+              <span className="product-badge">In Stock</span>
+              <span className="product-id">ID: #{item.id}</span>
+            </div>
+            <h4 className="product-title">{item.name}</h4>
+            <p className="product-desc">{item.desc}</p>
+            <div className="product-footer">
+              <span className="product-price">₹{item.price}</span>
+              <button className="buy-btn" onClick={() => orderNow(item)}>
+                Buy Now
+              </button>
+            </div>
           </div>
+        ))}
+      </div>
 
-          {trackData.status !== "Delivered" && (
-            <button onClick={nextStatus}>Next Stage</button>
-          )}
-        </div>
-      )}
-    </>
+      <div className="track-section">
+        <h3 className="section-title">Live Order Tracking</h3>
+        <form className="track-form" onSubmit={trackOrder}>
+          <input
+            type="number"
+            placeholder="Enter Order ID to track..."
+            value={trackId}
+            onChange={(e) => setTrackId(e.target.value)}
+          />
+          <button type="submit">Track</button>
+        </form>
+
+        {trackData && (
+          <div className="track-card">
+            <div className="track-header">
+              <span><b>Order #{trackData.orderId}</b> — {trackData.productName}</span>
+              <span className="track-price">₹{trackData.price}</span>
+            </div>
+
+            <div className="timeline">
+              {steps.map((step, index) => (
+                <div
+                  key={step}
+                  className={index <= currentStep ? "timeline-step done" : "timeline-step"}
+                >
+                  <div className="circle">{index <= currentStep ? "✓" : index + 1}</div>
+                  <span>{step}</span>
+                </div>
+              ))}
+            </div>
+
+            {trackData.status !== "Delivered" && (
+              <button className="next-btn" onClick={nextStatus}>
+                Update Next Stage →
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 
 export default User;
+
